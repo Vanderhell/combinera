@@ -1,0 +1,2 @@
+#include "pc_combination_prev_u32.h"
+bool pc_combination_prev_u32(uint32_t*v,size_t k,uint32_t n){if(!v||k==0u||k>n||n>32u)return false;for(size_t j=0;j<k;j++)if(v[j]>=n||(j>0u&&v[j]<=v[j-1u]))return false;size_t i=k;while(i>0u){i--;uint32_t minimum=(i==0u)?0u:v[i-1u]+1u;if(v[i]>minimum)break;}if(i==0u&&v[0]==0u)return false;v[i]--;for(size_t j=i+1u;j<k;j++)v[j]=n-(uint32_t)k+(uint32_t)j;return true;}

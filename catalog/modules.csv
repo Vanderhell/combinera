@@ -1,0 +1,26 @@
+candidate_id,primitive_name,source_domain,source_family,package_path,headers,sources,test_sources,hardware_result_recorded,assignment_confidence,assignment_basis
+118,cantor_pair_u32,utility,general_helpers,products/families/utility/general_helpers/0118_cantor_pair_u32,1,1,1,true,medium,utility subfamily name rule; inspect contract
+119,cantor_unpair_u32,utility,general_helpers,products/families/utility/general_helpers/0119_cantor_unpair_u32,1,1,1,true,medium,utility subfamily name rule; inspect contract
+120,szudzik_pair_u32,utility,general_helpers,products/families/utility/general_helpers/0120_szudzik_pair_u32,1,1,1,true,medium,utility subfamily name rule; inspect contract
+141,lfsr8_step,utility,general_helpers,products/families/utility/general_helpers/0141_lfsr8_step,1,1,1,true,medium,utility subfamily name rule; inspect contract
+142,lfsr24_step,utility,general_helpers,products/families/utility/general_helpers/0142_lfsr24_step,1,1,1,true,medium,utility subfamily name rule; inspect contract
+143,lfsr64_step,utility,general_helpers,products/families/utility/general_helpers/0143_lfsr64_step,1,1,1,true,medium,utility subfamily name rule; inspect contract
+144,lfsr_jump_u32,utility,general_helpers,products/families/utility/general_helpers/0144_lfsr_jump_u32,1,1,1,true,medium,utility subfamily name rule; inspect contract
+145,lfsr_reverse_step_u32,utility,general_helpers,products/families/utility/general_helpers/0145_lfsr_reverse_step_u32,1,1,1,true,medium,utility subfamily name rule; inspect contract
+152,lcg_step_u32,utility,general_helpers,products/families/utility/general_helpers/0152_lcg_step_u32,1,1,1,true,medium,utility subfamily name rule; inspect contract
+154,permute_affine_u32,geometry,vectors_shapes_and_intersections,products/families/geometry/vectors_shapes_and_intersections/0154_permute_affine_u32,1,1,1,true,high,explicit operation-name cross-domain review
+156,permute_feistel16,utility,general_helpers,products/families/utility/general_helpers/0156_permute_feistel16,1,1,1,true,medium,utility subfamily name rule; inspect contract
+157,permute_feistel32,utility,general_helpers,products/families/utility/general_helpers/0157_permute_feistel32,1,1,0,true,medium,utility subfamily name rule; inspect contract
+159,cycle_walk_u32,utility,general_helpers,products/families/utility/general_helpers/0159_cycle_walk_u32,1,1,1,true,medium,utility subfamily name rule; inspect contract
+607,pentagonal_number_u32,utility,general_helpers,products/families/utility/general_helpers/0607_pentagonal_number_u32,1,1,1,true,medium,utility subfamily name rule; inspect contract
+608,hexagonal_number_u32,utility,general_helpers,products/families/utility/general_helpers/0608_hexagonal_number_u32,1,1,1,true,medium,utility subfamily name rule; inspect contract
+625,composition_count_u32,utility,general_helpers,products/families/utility/general_helpers/0625_composition_count_u32,1,1,1,true,medium,utility subfamily name rule; inspect contract
+626,composition_rank_u32,utility,general_helpers,products/families/utility/general_helpers/0626_composition_rank_u32,1,1,1,true,medium,utility subfamily name rule; inspect contract
+627,composition_unrank_u32,utility,general_helpers,products/families/utility/general_helpers/0627_composition_unrank_u32,1,1,1,true,medium,utility subfamily name rule; inspect contract
+628,partition_count_small_u32,utility,general_helpers,products/families/utility/general_helpers/0628_partition_count_small_u32,1,1,1,true,medium,utility subfamily name rule; inspect contract
+630,permutation_inverse_u32,utility,general_helpers,products/families/utility/general_helpers/0630_permutation_inverse_u32,1,1,1,true,medium,utility subfamily name rule; inspect contract
+631,permutation_compose_u32,utility,general_helpers,products/families/utility/general_helpers/0631_permutation_compose_u32,1,1,1,true,medium,utility subfamily name rule; inspect contract
+632,permutation_apply_u32,utility,general_helpers,products/families/utility/general_helpers/0632_permutation_apply_u32,1,1,1,true,medium,utility subfamily name rule; inspect contract
+633,cycle_decompose_small_u32,utility,general_helpers,products/families/utility/general_helpers/0633_cycle_decompose_small_u32,1,1,1,true,medium,utility subfamily name rule; inspect contract
+634,derangement_count_u32,utility,general_helpers,products/families/utility/general_helpers/0634_derangement_count_u32,1,1,1,true,medium,utility subfamily name rule; inspect contract
+635,combination_prev_u32,utility,general_helpers,products/families/utility/general_helpers/0635_combination_prev_u32,1,1,1,true,medium,utility subfamily name rule; inspect contract
