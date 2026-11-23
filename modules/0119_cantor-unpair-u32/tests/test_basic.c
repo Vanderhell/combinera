@@ -1,5 +1,5 @@
 #include "../include/pc_cantor_unpair_u32.h"
-#include "../../0118_rm_cantor_pair_u32/implementation/pc_cantor_pair_u32.h"
+#include "pc_cantor_pair_u32.h"
 #include <stdint.h>
 #include <stdio.h>
 #define CHECK(x) do { if (!(x)) { fprintf(stderr,"failed line %d\n",__LINE__); return 1; } } while (0)

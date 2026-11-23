@@ -1,3 +1,4 @@
+#include <stddef.h>
 #include "../include/pc_permute_affine_u32.h"
 #include <stdbool.h>
 #include <stdint.h>

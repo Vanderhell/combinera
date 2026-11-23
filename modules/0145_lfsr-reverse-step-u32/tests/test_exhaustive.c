@@ -1,3 +1,4 @@
+#include <stddef.h>
 #include "../include/pc_lfsr_reverse_step_u32.h"
 #include <stdint.h>
 #include <stdio.h>
