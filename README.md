@@ -1,8 +1,7 @@
-<p align="center"><img src="assets/banner.svg" alt="Combinera — Combinatorics, ranking, selection and deterministic sequences"></p>
+<p align="center"><img src="assets/banner.svg" alt="Combinera"></p>
 
 # Combinera
 
-**Combinatorics, ranking, selection and deterministic sequences.**
 
 > **Status: imported for review; not release-ready.** Candidate assignment and current verification are provisional; see [Audit](docs/AUDIT.md).
 
