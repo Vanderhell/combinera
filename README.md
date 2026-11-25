@@ -36,7 +36,7 @@ int main(void)
 
 ## Validation status
 
-The current source tree has direct-call inventory for all 25 APIs. GCC 16.1.0 strict Debug and Release each passed 73/73 CTest entries; the installed package consumer passed 1/1. Full independent contract review and the compiler/sanitizer matrix are still in progress. Current ESP32-S3 API-level validation is **HW NOT VERIFIED**. Per-function cycles and isolated flash, static RAM, and stack measurements are **NOT MEASURED**. See [Testing](docs/TESTING.md), [Audit](docs/AUDIT.md), and [Performance](docs/PERFORMANCE.md) for the evidence and remaining work.
+The current source tree has direct-call inventory for all 25 APIs. GCC 16.1.0 strict Debug and Release each passed 73/73 CTest entries; the installed package consumer passed 1/1. GitHub Actions passed 9/9 jobs on commit `b5dbaeb`, including GCC, Clang, MSVC, ASan, UBSan, and package consumption. Full independent contract review remains in progress. Current ESP32-S3 API-level validation is **HW NOT VERIFIED**. Per-function cycles and isolated flash, static RAM, and stack measurements are **NOT MEASURED**. See [Testing](docs/TESTING.md), [Audit](docs/AUDIT.md), and [Performance](docs/PERFORMANCE.md) for the evidence and remaining work.
 
 ## Documentation
 

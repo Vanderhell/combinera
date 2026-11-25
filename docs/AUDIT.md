@@ -11,7 +11,7 @@
 
 - GCC 16.1.0, strict warnings, C99, Debug and Release: **73/73 CTest PASS** per configuration (2026-11-25). This includes 25 standalone public-header checks, a combined C++98 header check, 23 maintained tests, and preserved module tests.
 - The 25 preserved module implementations compile as a separate GCC strict-warning C99 target. The installed Release package consumer passes **1/1**.
-- MSVC, Clang, sanitizers, and remote CI remain pending for this productization revision; see `TESTING.md`.
+- Remote CI passed all 9 jobs, covering GCC/Clang/MSVC Debug and Release, ASan, UBSan, and installed package consumption. The exact run is linked from `TESTING.md`.
 - Current-source ESP32-S3 API validation is **HW NOT VERIFIED**; cycle and isolated memory measurements are not established.
 
 ## Limitations and remaining audit work
