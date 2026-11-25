@@ -1,34 +1,25 @@
-# Combinera Testing
+# Testing Combinera
 
-## Reproduce the strict C99 host checks
+## Strict C99 test build
 
 ```sh
-cmake -S . -B build -DBUILD_TESTING=ON -DSTRICT_WARNINGS=ON -DCMAKE_BUILD_TYPE=Debug
-cmake --build build --config Debug
+cmake -S . -B build -DCOMBINERA_BUILD_TESTS=ON -DCOMBINERA_BUILD_ARCHIVED_MODULE_TESTS=ON -DCOMBINERA_BUILD_MODULE_SOURCE_CHECKS=ON -DCOMBINERA_STRICT_WARNINGS=ON -DCMAKE_BUILD_TYPE=Debug
+cmake --build build --parallel
 ctest --test-dir build -C Debug --output-on-failure
-cmake -S . -B build-release -DBUILD_TESTING=ON -DSTRICT_WARNINGS=ON -DCMAKE_BUILD_TYPE=Release
-cmake --build build-release --config Release
-ctest --test-dir build-release -C Release --output-on-failure
 ```
 
-## Recorded host results (2026-11-23)
+Repeat in a separate build directory with `-DCMAKE_BUILD_TYPE=Release`. Test targets explicitly undefine `NDEBUG`, so checks remain active in Release. Optional `__int128` oracle tests are enabled when the compiler supports them; the extension is isolated to tests and not used by production sources.
 
-- GCC 16.1.0 Debug/Release: PASS (45 / 45 CTest entries).
-- Clang 22.1.8 Debug/Release: PASS (23 / 23 CTest entries).
-- MSVC Debug/Release: PASS / PASS (local project run plus private Actions for projects with remotes).
-- GCC 13.3.0 ASan/UBSan: PASS / PASS on the current source revision (Ubuntu 24.04 via WSL locally or private Actions).
-- Root CTest C source files: 23.
-- Direct-call inventory: 23/25 names occur in root CTest source files; 22 have a direct call in preserved module test sources; 1 have no located direct call.
+## Results
 
-The call inventory is syntactic evidence, not a review of test assertions, oracle independence, or semantic completeness. CMake currently enables compatible module test sources by default; project test status is reported separately and must be checked before treating any source call as validated. Release checks remain active through `-UNDEBUG` (GCC/Clang) or `/UNDEBUG` (MSVC) on test targets.
+- GCC 16.1.0, Windows x64, Ninja, Debug, strict warnings: **73/73 CTest PASS** (2026-11-25).
+- GCC 16.1.0, Windows x64, Ninja, Release, strict warnings: **73/73 CTest PASS** (2026-11-25).
+- GCC strict compilation of the 25 preserved module implementations: **PASS**.
+- GCC Release installed CMake package consumer: **1/1 CTest PASS**.
+- MSVC Debug/Release, Clang Debug/Release, ASan, UBSan, installed-package consumer, and remote Actions: **NOT RUN** on this productization revision.
+- CTest compiles each public header independently and, when C++ is available, all public headers together as C++98.
+- Direct-call tests are present in maintained and preserved module test sources for all 25 public API symbols by the generated source inventory. This is not a substitute for reviewing assertions or oracle independence.
 
-## ESP32-S3 evidence
+## Hardware
 
-- Current hardware status: `HW NOT VERIFIED`; COM36 was not present in the current device inventory on 2026-11-23. No device was modified.
-- Individual per-API hardware checks, cycle counts and isolated memory measurements: NOT RUN.
-- Any project marker below is historical project-suite evidence from 2026-11-19, not current hardware verification.
-
-- Device: COM36, ESP32-S3 revision 0.2, configured at 240 MHz with 16 MB flash and 8 MB PSRAM.
-- Project marker: `COMBINERA_ALL21_PASS` — 21 compiled root-test programs reported PASS.
-- This run exercises project test programs; it does not report a separately identified hardware test for every public API.
-- Archived tests outside the root CTest wiring are not covered by this result.
+Current-source ESP32-S3 API-level validation: **HW NOT VERIFIED**. Per-function performance and isolated memory measurements have not been performed for this revision.

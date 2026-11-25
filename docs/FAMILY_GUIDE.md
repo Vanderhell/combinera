@@ -1,14 +1,12 @@
-# Combinera Family Guide
+# Functional guide
 
-Project focus: Combinatorics, ranking, selection and deterministic sequences.
+Combinera provides deterministic utilities for discrete mathematical and sequence operations.
 
-The family labels reflect source-catalog metadata. Similar names or family labels do not imply equivalent contracts. Read the public header, implementation, and test evidence for the selected primitive.
+- **Pairing functions:** map pairs of nonnegative integers to a single integer and recover pair coordinates within the documented domain.
+- **Combinatorial ranking and counting:** count, rank, unrank, advance combinations, partitions, and derangements.
+- **Permutations and cycles:** apply, compose, invert, and decompose small permutations; traverse a cycle representation.
+- **Deterministic permutations:** affine and Feistel-based mappings for fixed-width domains.
+- **Sequence generators:** LCG and LFSR steps, jumps, and reverse-step operations.
+- **Polygonal numbers:** hexagonal and pentagonal number calculations.
 
-## Catalog families
-
-- `general_helpers`: 24 candidate package(s).
-- `vectors_shapes_and_intersections`: 1 candidate package(s).
-
-## Readiness
-
-This tree is an import and review workspace rather than a validated release. See `docs/AUDIT.md` and `docs/TESTING.md` for direct-test gaps and verification limits.
+Each operation has a dedicated public header and source file. Read [API Reference](API_REFERENCE.md) for actual declarations; input limits and error behavior must be taken from the individual header, implementation, and tests rather than inferred from the category name.

@@ -1,20 +1,15 @@
-# Combinera Architecture and integration
+# Architecture
 
-## Project layout
+- `include/combinera/` contains 25 self-contained public C headers.
+- `src/` contains one descriptive C99 translation unit per public function.
+- `tests/` contains maintained tests, a staged package consumer, and test-only compatibility headers.
+- `modules/` retains the preserved original module source and test corpus. It is excluded from installation. CMake can build preserved module sources separately and register transformed test snapshots against the product target.
+- `docs/` contains API, functional, validation, and performance documentation.
 
-- `include/`: public C headers.
-- `src/`: staged implementation files linked by the static target.
-- `modules/`: preserved candidate packages and provenance, including source tests and historical hardware records when present.
-- `tests/`: tests registered by the root CMake configuration.
-- `catalog/modules.csv`: source-candidate mapping and artifact evidence.
+## Build and linking
 
-## CMake integration
+CMake exports the static target `Combinera::Combinera`, supports installation and `find_package(Combinera CONFIG)`, and provides unique `COMBINERA_*` options. Production sources are explicitly listed. Tests and preserved module checks are opt-in for consumers.
 
-```cmake
-add_subdirectory(path/to/combinera)
-target_link_libraries(your_target PRIVATE combinera)
-```
+For direct integration, include `include/` and compile only the selected `src/<operation>.c` files. The public surface uses the `combinera_` namespace and C linkage guards. The library has no declared operating-system, heap, or external-library requirement.
 
-For selected-file integration, compile the corresponding `src/*.c` file(s) and add `include/` to the include path. Verify all transitive project dependencies and strict C99 compatibility for the selected subset; imported sources may still need dependency review.
-
-No operating-system service is required by the root library target. Check each selected primitive's implementation for allocation and stack requirements before embedded use.
+The build configuration verifies public header self-containment and combined C++ inclusion. It does not by itself prove all mathematical contracts or cross-library symbol uniqueness.

@@ -1,0 +1,7 @@
+cmake_minimum_required(VERSION 3.20)
+project(CombineraConsumer LANGUAGES C)
+find_package(Combinera CONFIG REQUIRED)
+enable_testing()
+add_executable(combinera_consumer main.c)
+target_link_libraries(combinera_consumer PRIVATE Combinera::Combinera)
+add_test(NAME combinera_installed_consumer COMMAND combinera_consumer)

@@ -2,11 +2,11 @@
 
 # Combinera
 
-Combinatorial counting, arrangements, and discrete selection helpers.
+Combinera is a modular C99 library for combinatorial counting and ranking, permutation operations, deterministic sequence generators, and polygonal-number calculations.
 
 ## Capabilities
 
-The library provides independent C functions for the operations represented by its public headers. Functions are intended for deterministic use in embedded and systems code; consult the API reference for exact mathematical definitions, ranges, and failure behavior.
+The library provides 25 independently callable operations for embedded and systems code. Each operation has its own public header and source file. Consult the API reference and function headers for exact mathematical definitions, supported domains, and failure behavior.
 
 - C99 implementation with caller-owned inputs, outputs, and state
 - Separate source translation units for selective integration
@@ -15,16 +15,28 @@ The library provides independent C functions for the operations represented by i
 ## Build and test
 
 ```sh
-cmake -S . -B build -DBUILD_TESTING=ON -DSTRICT_WARNINGS=ON -DCMAKE_BUILD_TYPE=Debug
+cmake -S . -B build -DCOMBINERA_BUILD_TESTS=ON -DCOMBINERA_BUILD_ARCHIVED_MODULE_TESTS=ON -DCOMBINERA_BUILD_MODULE_SOURCE_CHECKS=ON -DCOMBINERA_STRICT_WARNINGS=ON -DCMAKE_BUILD_TYPE=Debug
 cmake --build build --config Debug
 ctest --test-dir build -C Debug --output-on-failure
 ```
 
-For direct integration, include the header for each selected operation and compile its corresponding source file. CMake builds a static library and optional host tests.
+For direct integration, include the header for each selected operation and compile its corresponding source file. For CMake consumers, use `add_subdirectory()` and link `Combinera::Combinera`; after installation, use `find_package(Combinera CONFIG REQUIRED)` and the same namespaced target. Tests are disabled by default when consumed as a dependency.
+
+```c
+#include <stdbool.h>
+#include <stdint.h>
+#include <combinera/cantor_pair_u32.h>
+
+int main(void)
+{
+    uint32_t paired = 0u;
+    return combinera_cantor_pair_u32(1u, 2u, &paired) && paired == 8u ? 0 : 1;
+}
+```
 
 ## Validation status
 
-The repository's host CI workflow is available from the [Actions page](https://github.com/Vanderhell/combinera/actions). The current product APIs have not yet completed the full independent contract and coverage review. ESP32-S3 API-level validation for the current source revision: **HW NOT VERIFIED**. Per-function cycles and isolated flash, static RAM, and stack measurements: **NOT MEASURED**. See [Testing](docs/TESTING.md), [Audit](docs/AUDIT.md), and [Performance](docs/PERFORMANCE.md) for the evidence and remaining scope.
+The current source tree has direct-call inventory for all 25 APIs. GCC 16.1.0 strict Debug and Release each passed 73/73 CTest entries; the installed package consumer passed 1/1. Full independent contract review and the compiler/sanitizer matrix are still in progress. Current ESP32-S3 API-level validation is **HW NOT VERIFIED**. Per-function cycles and isolated flash, static RAM, and stack measurements are **NOT MEASURED**. See [Testing](docs/TESTING.md), [Audit](docs/AUDIT.md), and [Performance](docs/PERFORMANCE.md) for the evidence and remaining work.
 
 ## Documentation
 

@@ -1,4 +1,4 @@
-#include "pc_lfsr24_step.h"
+#include <combinera/lfsr24_step.h>
 #include <stdint.h>
 #include <stdio.h>
 #define CHECK(x) do { if (!(x)) { fprintf(stderr,"failed line %d\n",__LINE__); return 1; } } while (0)
@@ -19,32 +19,32 @@ int main(void)
     uint32_t cycle_prefix;
 
     for (state = 0u; state < STATES; ++state)
-        CHECK(pc_lfsr24_step(state) == oracle(state));
-    CHECK(pc_lfsr24_step(UINT32_C(0xAB000001)) == pc_lfsr24_step(1u));
+        CHECK(combinera_lfsr24_step(state) == oracle(state));
+    CHECK(combinera_lfsr24_step(UINT32_C(0xAB000001)) == combinera_lfsr24_step(1u));
 
     /* Floyd's cycle finder verifies the full nonzero period without a 2 MiB
        visited-state bitmap, so this exhaustive property also fits embedded RAM. */
-    tortoise = pc_lfsr24_step(1u);
-    hare = pc_lfsr24_step(pc_lfsr24_step(1u));
+    tortoise = combinera_lfsr24_step(1u);
+    hare = combinera_lfsr24_step(combinera_lfsr24_step(1u));
     while (tortoise != hare) {
-        tortoise = pc_lfsr24_step(tortoise);
-        hare = pc_lfsr24_step(pc_lfsr24_step(hare));
+        tortoise = combinera_lfsr24_step(tortoise);
+        hare = combinera_lfsr24_step(combinera_lfsr24_step(hare));
     }
     cycle_prefix = 0u;
     tortoise = 1u;
     while (tortoise != hare) {
-        tortoise = pc_lfsr24_step(tortoise);
-        hare = pc_lfsr24_step(hare);
+        tortoise = combinera_lfsr24_step(tortoise);
+        hare = combinera_lfsr24_step(hare);
         ++cycle_prefix;
     }
     CHECK(cycle_prefix == 0u);
     cycle_length = 1u;
-    hare = pc_lfsr24_step(tortoise);
+    hare = combinera_lfsr24_step(tortoise);
     while (tortoise != hare) {
-        hare = pc_lfsr24_step(hare);
+        hare = combinera_lfsr24_step(hare);
         ++cycle_length;
     }
     CHECK(cycle_length == STATES - 1u);
-    CHECK(pc_lfsr24_step(0u) == 0u);
+    CHECK(combinera_lfsr24_step(0u) == 0u);
     return 0;
 }

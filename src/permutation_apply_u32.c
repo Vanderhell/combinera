@@ -1,0 +1,2 @@
+#include <combinera/permutation_apply_u32.h>
+bool combinera_permutation_apply_u32(const uint32_t *values,const uint32_t *permutation,size_t length,uint32_t *result){if(!values||!permutation||!result||length==0u||length>32u)return false;uint32_t seen=0u,tmp[32];for(size_t i=0;i<length;i++){uint32_t p=permutation[i];if(p>=length)return false;uint32_t bit=UINT32_C(1)<<p;if(seen&bit)return false;seen|=bit;tmp[i]=values[p];}for(size_t i=0;i<length;i++)result[i]=tmp[i];return true;}

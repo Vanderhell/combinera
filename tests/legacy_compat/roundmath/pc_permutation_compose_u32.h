@@ -1,0 +1,7 @@
+#ifndef COMBINERA_LEGACY_ROUNDMATH_PC_PERMUTATION_COMPOSE_U32_H
+#define COMBINERA_LEGACY_ROUNDMATH_PC_PERMUTATION_COMPOSE_U32_H
+
+#include <combinera/permutation_compose_u32.h>
+#define pc_permutation_compose_u32 combinera_permutation_compose_u32
+
+#endif /* COMBINERA_LEGACY_ROUNDMATH_PC_PERMUTATION_COMPOSE_U32_H */

@@ -1,0 +1,2 @@
+#include <combinera/cycle_decompose_small_u32.h>
+bool combinera_cycle_decompose_small_u32(const uint32_t*p,size_t n,uint8_t*labels,uint8_t*count){if(!p||!labels||!count||n==0u||n>32u)return false;uint32_t valid=0u;for(size_t i=0;i<n;i++){if(p[i]>=n)return false;uint32_t b=UINT32_C(1)<<p[i];if(valid&b)return false;valid|=b;}uint8_t tmp[32],c=0u;uint32_t seen=0u;for(size_t start=0;start<n;start++){if(seen&(UINT32_C(1)<<start))continue;size_t i=start;do{seen|=UINT32_C(1)<<i;tmp[i]=c;i=p[i];}while(i!=start);c++;}for(size_t i=0;i<n;i++)labels[i]=tmp[i];*count=c;return true;}
