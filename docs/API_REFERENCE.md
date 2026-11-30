@@ -20,7 +20,7 @@ This index lists the installed public function declarations. Signatures and any 
 - Header: `include/combinera/cantor_unpair_u32.h`
 - Declaration: `bool combinera_cantor_unpair_u32(uint32_t paired, uint32_t *x, uint32_t *y);`
 - Contract: Decodes any `uint32_t` Cantor code into its unique nonnegative `(x, y)` pair. Both outputs must be nonnull and distinct; invalid pointers return false without writing either output. The function uses a bounded integer binary search and supports the complete uint32 code domain.
-- Test-source inventory: direct call located in 2 retained source file(s); this does not establish oracle independence or semantic completeness.
+- Test-source inventory: direct call located in the maintained `../tests/cantor_unpair_differential.c` and preserved `../tests/oracle/legacy_modules/0119_cantor-unpair-u32/tests/test_basic.c`; this does not establish oracle independence or semantic completeness.
 
 ### `combinera_combination_prev_u32`
 

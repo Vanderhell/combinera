@@ -12,6 +12,13 @@ Repeat in a separate build directory with `-DCMAKE_BUILD_TYPE=Release`. Test tar
 
 ## Results
 
+Current maintained-test revision (2026-11-30): GCC 16.1.0, Windows x64, Ninja,
+strict C99, Debug and Release with preserved tests and module sources enabled:
+**75/75 CTest PASS** in each configuration. `cantor_unpair_differential`
+checks 65,536 low-domain values and 100,000 fixed-seed uint32 values against
+an integer-square-root reference, then checks pair/unpair round trips and
+invalid/null/aliased output behavior. The exact uint32 maximum is included.
+
 The 25 original module snapshots (99 files) are preserved under
 `tests/oracle/legacy_modules/`; optional CMake module-source and oracle-test
 checks read from this test-only tree.

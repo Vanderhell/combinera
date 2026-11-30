@@ -12,6 +12,8 @@
 
 ## Validation evidence
 
+- Added a maintained direct differential test for `combinera_cantor_unpair_u32`. Its independent restoring integer-square-root reference derives the Cantor diagonal from `8*z+1`; it covers the full 16-bit low range, 100,000 deterministic uint32 values, UINT32_MAX, pair round-trips, NULL pointers and aliased output rejection. GCC 16.1.0 strict C99 Debug and Release: **75/75 CTest PASS** in each configuration, with archived oracles enabled. No production defect was found.
+
 - GCC 16.1 strict Debug/Release on the current revision: **74/74 CTest PASS** per configuration, including `permute_feistel32_differential`.
 - Clang 22.1.8 Windows GNU strict Debug/Release on the preceding test revision: **73/73 CTest PASS** per configuration; Clang int128 oracle tests enabled. The new Feistel test has not been run with Clang.
 - MSVC 19.42.34444 Debug/Release on the preceding test revision: **69/69 CTest PASS** per configuration. Four int128-only oracle programs are unsupported by MSVC; the new Feistel test has not been run with MSVC.
