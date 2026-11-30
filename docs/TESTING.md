@@ -18,15 +18,18 @@ checks read from this test-only tree.
 
 Post-relocation checks executed 2026-11-30:
 
-- GCC 16.1.0, strict warnings, Debug and Release: **73/73 CTest PASS** each.
+- GCC 16.1.0, strict warnings, Debug and Release: **74/74 CTest PASS** each
+  on the current revision, including the 32-bit Feistel differential test.
 - Clang 22.1.8 Windows GNU, strict warnings and `__int128` reference tests,
-  Debug and Release: **73/73 CTest PASS** each.
-- MSVC 19.42.34444, Debug and Release: **69/69 CTest PASS** each. Four
+  Debug and Release: **73/73 CTest PASS** on the previous test revision; the
+  new Feistel test has not yet been run with Clang.
+- MSVC 19.42.34444, Debug and Release: **69/69 CTest PASS** on the previous
+  test revision; the new Feistel test has not yet been run with MSVC. Four
   compiler-extension oracle tests requiring `__int128` are excluded on MSVC.
 - The optional 25-source `combinera_module_sources` target builds with GCC,
   Clang, and MSVC.
 
-- GCC 16.1.0, Windows x64, Ninja, Debug/Release, strict warnings: **73/73 CTest PASS** after relocation (2026-11-30).
+- GCC 16.1.0, Windows x64, Ninja, Debug/Release, strict warnings: **74/74 CTest PASS** after the current test addition.
 - Clang 22.1.8 Windows GNU, Debug/Release, strict warnings and int128 oracles: **73/73 CTest PASS** after relocation (2026-11-30).
 - MSVC 19.42.34444 Debug/Release: **69/69 CTest PASS** after relocation (2026-11-30); four int128-only tests are unavailable on this compiler.
 - GCC, Clang, and MSVC strict compilation of the 25 preserved module implementations: **PASS**.

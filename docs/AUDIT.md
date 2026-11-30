@@ -12,11 +12,18 @@
 
 ## Validation evidence
 
-- Post-relocation GCC 16.1 and Clang 22.1.8 Windows GNU strict Debug/Release: **73/73 CTest PASS** per configuration; Clang int128 oracle tests enabled.
-- Post-relocation MSVC 19.42.34444 Debug/Release: **69/69 CTest PASS** per configuration. Four int128-only oracle programs are unsupported by MSVC.
+- GCC 16.1 strict Debug/Release on the current revision: **74/74 CTest PASS** per configuration, including `permute_feistel32_differential`.
+- Clang 22.1.8 Windows GNU strict Debug/Release on the preceding test revision: **73/73 CTest PASS** per configuration; Clang int128 oracle tests enabled. The new Feistel test has not been run with Clang.
+- MSVC 19.42.34444 Debug/Release on the preceding test revision: **69/69 CTest PASS** per configuration. Four int128-only oracle programs are unsupported by MSVC; the new Feistel test has not been run with MSVC.
 - The 25 preserved module implementations compile in separate strict-warning targets with GCC, Clang, and MSVC. The installed Release package consumer passed **1/1** on the earlier revision; current revision NOT RUN.
 - Historical remote CI passed all 9 jobs on pre-relocation commit [b5dbaeb](https://github.com/Vanderhell/combinera/actions/runs/45676373404). Post-relocation CI result is recorded after push below.
 - Current-source ESP32-S3 API validation is **HW NOT VERIFIED**; cycle and isolated memory measurements are not established.
+
+- The new Feistel test compares a fixed set of outputs independently generated
+  with Python integer arithmetic, exhaustively checks the 16-bit low-input
+  subset under key zero, and validates 100,000 deterministic full-width pairs
+  against a reverse-round inverse. This does not constitute a complete
+  32-bit-domain enumeration or a cryptographic security audit.
 
 ## Limitations and remaining audit work
 

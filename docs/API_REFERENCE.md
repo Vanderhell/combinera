@@ -174,7 +174,7 @@ This index lists the installed public function declarations. Signatures and any 
 - Header: `include/combinera/permute_feistel32.h`
 - Declaration: `uint32_t combinera_permute_feistel32(uint32_t value, uint32_t key);`
 - Header description: Four-round keyed 32-bit Feistel permutation; not a cipher.
-- Test-source inventory: direct call located in 1 retained source file(s); this does not establish oracle independence or semantic completeness.
+- Direct test: `tests/permute_feistel32_differential.c` checks five independent known-answer vectors, all 65,536 low-16-bit inputs with key zero, and 100,000 fixed-seed full-width value/key pairs against a separately written 32-bit-intermediate reference and reverse-round inverse. This is not exhaustive over the 32-bit domain.
 
 ### `combinera_szudzik_pair_u32`
 
