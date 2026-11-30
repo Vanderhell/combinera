@@ -12,11 +12,27 @@ Repeat in a separate build directory with `-DCMAKE_BUILD_TYPE=Release`. Test tar
 
 ## Results
 
-- GCC 16.1.0, Windows x64, Ninja, Debug, strict warnings: **73/73 CTest PASS** (2026-11-25).
-- GCC 16.1.0, Windows x64, Ninja, Release, strict warnings: **73/73 CTest PASS** (2026-11-25).
-- GCC strict compilation of the 25 preserved module implementations: **PASS**.
+The 25 original module snapshots (99 files) are preserved under
+`tests/oracle/legacy_modules/`; optional CMake module-source and oracle-test
+checks read from this test-only tree. The exact archive is retained internally
+in PrimitiveCore.
+
+Post-relocation checks executed 2026-11-30:
+
+- GCC 16.1.0, strict warnings, Debug and Release: **73/73 CTest PASS** each.
+- Clang 22.1.8 Windows GNU, strict warnings and `__int128` reference tests,
+  Debug and Release: **73/73 CTest PASS** each.
+- MSVC 19.42.34444, Debug and Release: **69/69 CTest PASS** each. Four
+  compiler-extension oracle tests requiring `__int128` are excluded on MSVC.
+- The optional 25-source `combinera_module_sources` target builds with GCC,
+  Clang, and MSVC.
+
+- GCC 16.1.0, Windows x64, Ninja, Debug/Release, strict warnings: **73/73 CTest PASS** after relocation (2026-11-30).
+- Clang 22.1.8 Windows GNU, Debug/Release, strict warnings and int128 oracles: **73/73 CTest PASS** after relocation (2026-11-30).
+- MSVC 19.42.34444 Debug/Release: **69/69 CTest PASS** after relocation (2026-11-30); four int128-only tests are unavailable on this compiler.
+- GCC, Clang, and MSVC strict compilation of the 25 preserved module implementations: **PASS**.
 - GCC Release installed CMake package consumer: **1/1 CTest PASS**.
-- GitHub Actions commit `b5dbaeb`: **9/9 jobs PASS**, covering GCC and Clang Debug/Release, MSVC Debug/Release, GCC ASan, GCC UBSan, and installed-package consumption: [workflow run](https://github.com/Vanderhell/combinera/actions/runs/45676373404).
+- Historical GitHub Actions commit `b5dbaeb`: **9/9 jobs PASS** before archive relocation, covering host matrix, sanitizers, and installed-package consumption: [workflow run](https://github.com/Vanderhell/combinera/actions/runs/45676373404). The post-relocation run is recorded in `docs/AUDIT.md` after push.
 - CTest compiles each public header independently and, when C++ is available, all public headers together as C++98.
 - Direct-call tests are present in maintained and preserved module test sources for all 25 public API symbols by the generated source inventory. This is not a substitute for reviewing assertions or oracle independence.
 

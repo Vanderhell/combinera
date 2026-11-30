@@ -2,6 +2,10 @@
 
 ## Inventory
 
+- Original module archive: 25 packages, 99 files, retained under
+  `tests/oracle/legacy_modules/` and copied byte-for-byte into PrimitiveCore's
+  internal archive. No production algorithm changed in the move.
+
 - Public callable API: **25 functions**, one per installed operation header.
 - Product implementations: **25 C translation units**.
 - Every installed function header has a located direct-call source in the maintained tests or preserved module test corpus, according to the generated source inventory.
@@ -9,9 +13,10 @@
 
 ## Validation evidence
 
-- GCC 16.1.0, strict warnings, C99, Debug and Release: **73/73 CTest PASS** per configuration (2026-11-25). This includes 25 standalone public-header checks, a combined C++98 header check, 23 maintained tests, and preserved module tests.
-- The 25 preserved module implementations compile as a separate GCC strict-warning C99 target. The installed Release package consumer passes **1/1**.
-- Remote CI passed all 9 jobs, covering GCC/Clang/MSVC Debug and Release, ASan, UBSan, and installed package consumption. The exact run is linked from `TESTING.md`.
+- Post-relocation GCC 16.1 and Clang 22.1.8 Windows GNU strict Debug/Release: **73/73 CTest PASS** per configuration; Clang int128 oracle tests enabled.
+- Post-relocation MSVC 19.42.34444 Debug/Release: **69/69 CTest PASS** per configuration. Four int128-only oracle programs are unsupported by MSVC.
+- The 25 preserved module implementations compile in separate strict-warning targets with GCC, Clang, and MSVC. The installed Release package consumer passed **1/1** on the earlier revision; current revision NOT RUN.
+- Historical remote CI passed all 9 jobs on pre-relocation commit [b5dbaeb](https://github.com/Vanderhell/combinera/actions/runs/45676373404). Post-relocation CI result is recorded after push below.
 - Current-source ESP32-S3 API validation is **HW NOT VERIFIED**; cycle and isolated memory measurements are not established.
 
 ## Limitations and remaining audit work

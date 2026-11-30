@@ -3,7 +3,7 @@
 - `include/combinera/` contains 25 self-contained public C headers.
 - `src/` contains one descriptive C99 translation unit per public function.
 - `tests/` contains maintained tests, a staged package consumer, and test-only compatibility headers.
-- `modules/` retains the preserved original module source and test corpus. It is excluded from installation. CMake can build preserved module sources separately and register transformed test snapshots against the product target.
+- `tests/oracle/legacy_modules/` retains the original module source and test corpus for optional validation. It is excluded from production and installation. CMake can build preserved module sources separately and register transformed test snapshots against the product target.
 - `docs/` contains API, functional, validation, and performance documentation.
 
 ## Build and linking

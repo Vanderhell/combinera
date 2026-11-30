@@ -141,13 +141,13 @@ if(COMBINERA_BUILD_TESTS)
   endforeach()
 
   if(COMBINERA_BUILD_ARCHIVED_MODULE_TESTS)
-    file(GLOB_RECURSE COMBINERA_ARCHIVED_TESTS CONFIGURE_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/modules/*/tests/*.c")
+    file(GLOB_RECURSE COMBINERA_ARCHIVED_TESTS CONFIGURE_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/tests/oracle/legacy_modules/*/tests/*.c")
     foreach(test_source IN LISTS COMBINERA_ARCHIVED_TESTS)
       file(READ "${test_source}" test_contents)
       if(test_contents MATCHES "__int128|__uint128_t" AND NOT COMBINERA_BUILD_INT128_REFERENCE_TESTS)
         continue()
       endif()
-      file(RELATIVE_PATH rel_test "${CMAKE_CURRENT_SOURCE_DIR}/modules" "${test_source}")
+      file(RELATIVE_PATH rel_test "${CMAKE_CURRENT_SOURCE_DIR}/tests/oracle/legacy_modules" "${test_source}")
       string(REGEX REPLACE "[^A-Za-z0-9_]" "_" test_stem "${rel_test}")
       string(SHA1 test_hash "${rel_test}")
       string(SUBSTRING "${test_hash}" 0 12 test_hash)
@@ -177,11 +177,14 @@ if(COMBINERA_BUILD_TESTS)
 endif()
 
 if(COMBINERA_BUILD_MODULE_SOURCE_CHECKS)
-  file(GLOB_RECURSE COMBINERA_MODULE_SOURCES CONFIGURE_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/modules/*/src/*.c")
+  file(GLOB_RECURSE COMBINERA_MODULE_SOURCES CONFIGURE_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/tests/oracle/legacy_modules/*/src/*.c")
+  file(GLOB COMBINERA_MODULE_INCLUDE_DIRS CONFIGURE_DEPENDS LIST_DIRECTORIES true
+      "${CMAKE_CURRENT_SOURCE_DIR}/tests/oracle/legacy_modules/*/include")
   if(COMBINERA_MODULE_SOURCES)
     add_library(combinera_module_sources OBJECT EXCLUDE_FROM_ALL ${COMBINERA_MODULE_SOURCES})
     target_include_directories(combinera_module_sources PRIVATE
         "${CMAKE_CURRENT_SOURCE_DIR}/include"
+        ${COMBINERA_MODULE_INCLUDE_DIRS}
         "${CMAKE_CURRENT_SOURCE_DIR}/tests/legacy_compat"
         "${CMAKE_CURRENT_SOURCE_DIR}/tests/legacy_compat/roundmath")
     target_compile_features(combinera_module_sources PRIVATE c_std_99)
