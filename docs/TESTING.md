@@ -14,8 +14,7 @@ Repeat in a separate build directory with `-DCMAKE_BUILD_TYPE=Release`. Test tar
 
 The 25 original module snapshots (99 files) are preserved under
 `tests/oracle/legacy_modules/`; optional CMake module-source and oracle-test
-checks read from this test-only tree. The exact archive is retained internally
-in PrimitiveCore.
+checks read from this test-only tree.
 
 Post-relocation checks executed 2026-11-30:
 

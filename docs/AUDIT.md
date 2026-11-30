@@ -2,9 +2,8 @@
 
 ## Inventory
 
-- Original module archive: 25 packages, 99 files, retained under
-  `tests/oracle/legacy_modules/` and copied byte-for-byte into PrimitiveCore's
-  internal archive. No production algorithm changed in the move.
+- Original module archive: 25 packages and 99 files retained under
+  `tests/oracle/legacy_modules/`. No production algorithm changed in the move.
 
 - Public callable API: **25 functions**, one per installed operation header.
 - Product implementations: **25 C translation units**.
