@@ -12,14 +12,14 @@ This index lists the installed public function declarations. Signatures and any 
 
 - Header: `include/combinera/cantor_pair_u32.h`
 - Declaration: `bool combinera_cantor_pair_u32(uint32_t x, uint32_t y, uint32_t *paired);`
-- Header description: No function-specific contract comment is present in the header.
+- Contract: Encodes `(x, y)` using the Cantor pairing value `((x+y)(x+y+1))/2 + y`. Returns false for a null output or when the encoded value is not representable as `uint32_t`; output is unchanged on failure. The implementation rejects sums above 92,681 before forming the widened triangular value.
 - Test-source inventory: direct call located in 5 retained source file(s); this does not establish oracle independence or semantic completeness.
 
 ### `combinera_cantor_unpair_u32`
 
 - Header: `include/combinera/cantor_unpair_u32.h`
 - Declaration: `bool combinera_cantor_unpair_u32(uint32_t paired, uint32_t *x, uint32_t *y);`
-- Header description: No function-specific contract comment is present in the header.
+- Contract: Decodes any `uint32_t` Cantor code into its unique nonnegative `(x, y)` pair. Both outputs must be nonnull and distinct; invalid pointers return false without writing either output. The function uses a bounded integer binary search and supports the complete uint32 code domain.
 - Test-source inventory: direct call located in 2 retained source file(s); this does not establish oracle independence or semantic completeness.
 
 ### `combinera_combination_prev_u32`
@@ -180,5 +180,5 @@ This index lists the installed public function declarations. Signatures and any 
 
 - Header: `include/combinera/szudzik_pair_u32.h`
 - Declaration: `bool combinera_szudzik_pair_u32(uint32_t x, uint32_t y, uint32_t *paired);`
-- Header description: No function-specific contract comment is present in the header.
+- Contract: Encodes `(x, y)` using the Szudzik pairing formula: `max(x,y)^2 + (x >= y ? x+y : x)`. Returns false for a null output or if the encoded value exceeds `UINT32_MAX`; output is unchanged on failure. The square and sum are computed in uint64.
 - Test-source inventory: direct call located in 3 retained source file(s); this does not establish oracle independence or semantic completeness.
