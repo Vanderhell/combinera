@@ -18,6 +18,11 @@ strict C99, Debug and Release with preserved tests and module sources enabled:
 checks 65,536 low-domain values and 100,000 fixed-seed uint32 values against
 an integer-square-root reference, then checks pair/unpair round trips and
 invalid/null/aliased output behavior. The exact uint32 maximum is included.
+Clang 22.1.8 Windows GNU-target UBSan trap instrumentation for this test and
+the pair/unpair implementation units compiled and executed successfully.
+This is targeted UB instrumentation, not a whole-library sanitizer run. ASan
+was not run because the GNU-target runtime is unavailable; the installed
+MinGW GCC also lacks `libubsan`.
 
 The 25 original module snapshots (99 files) are preserved under
 `tests/oracle/legacy_modules/`; optional CMake module-source and oracle-test

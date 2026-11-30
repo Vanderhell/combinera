@@ -13,6 +13,7 @@
 ## Validation evidence
 
 - Added a maintained direct differential test for `combinera_cantor_unpair_u32`. Its independent restoring integer-square-root reference derives the Cantor diagonal from `8*z+1`; it covers the full 16-bit low range, 100,000 deterministic uint32 values, UINT32_MAX, pair round-trips, NULL pointers and aliased output rejection. GCC 16.1.0 strict C99 Debug and Release: **75/75 CTest PASS** in each configuration, with archived oracles enabled. No production defect was found.
+- Clang 22.1.8 Windows GNU-target UBSan trap instrumentation compiled and executed the maintained differential test and pair/unpair source files successfully. This is targeted UB instrumentation, not a complete library sanitizer run. ASan was not run because the GNU-target runtime is missing; the installed MinGW GCC also has no `libubsan`.
 
 - GCC 16.1 strict Debug/Release on the current revision: **74/74 CTest PASS** per configuration, including `permute_feistel32_differential`.
 - Clang 22.1.8 Windows GNU strict Debug/Release on the preceding test revision: **73/73 CTest PASS** per configuration; Clang int128 oracle tests enabled. The new Feistel test has not been run with Clang.
