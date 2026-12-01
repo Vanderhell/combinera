@@ -5,7 +5,7 @@
 - 25 callable public functions are declared in `include/combinera/`.
 - The production library builds from 25 C translation units in `src/`.
 - CMake exposes the static target `Combinera::Combinera` and installs the public headers and package configuration.
-- No production algorithm changes are included in the current productization revision.
+- No production algorithm changes are included in the current source revision.
 
 ## Validation evidence
 
@@ -21,7 +21,7 @@ Tests compile public headers independently and together as C++ when a C++ compil
 
 ## Defects and limits
 
-No production algorithm defect was reproduced in the latest productization review. This statement does not claim a formal proof of every API contract.
+No production algorithm defect was reproduced in the latest review. This statement does not claim a formal proof of every API contract.
 
 - AddressSanitizer: **NOT RUN**.
 - Whole-library UndefinedBehaviorSanitizer: **NOT RUN**. Targeted Clang UBSan trap instrumentation for the pair/unpair differential test and its implementation passed.
