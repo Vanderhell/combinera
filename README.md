@@ -2,25 +2,20 @@
 
 # Combinera
 
-Combinera is a modular C99 library for combinatorial counting and ranking, permutation operations, deterministic sequence generators, and polygonal-number calculations.
+Combinera is a portable C99 library for combinatorial counting and ranking, permutation operations, deterministic sequence generators, and polygonal-number calculations. Its small, independent operations suit embedded firmware, protocol utilities, compact indexers, and deterministic test-data generation.
 
 ## Capabilities
 
-The library provides 25 independently callable operations for embedded and systems code. Each operation has its own public header and source file. Consult the API reference and function headers for exact mathematical definitions, supported domains, and failure behavior.
+The library provides 25 callable operations, each available through a public header and a corresponding source file. The API covers pair/unpair mappings, compositions and partitions, permutations and bounded cycle walking, LFSR/LCG transitions, derangement counts, and polygonal numbers.
 
 - C99 implementation with caller-owned inputs, outputs, and state
-- Separate source translation units for selective integration
-- No required operating-system service or dynamic allocation
+- Selective source integration and static-library linking
+- No required operating-system services, heap allocation, or external libraries
+- Public headers support C and C++ inclusion
 
-## Build and test
+See the [API reference](docs/API_REFERENCE.md) for signatures and documented behavior.
 
-```sh
-cmake -S . -B build -DCOMBINERA_BUILD_TESTS=ON -DCOMBINERA_BUILD_ARCHIVED_MODULE_TESTS=ON -DCOMBINERA_BUILD_MODULE_SOURCE_CHECKS=ON -DCOMBINERA_STRICT_WARNINGS=ON -DCMAKE_BUILD_TYPE=Debug
-cmake --build build --config Debug
-ctest --test-dir build -C Debug --output-on-failure
-```
-
-For direct integration, include the header for each selected operation and compile its corresponding source file. For CMake consumers, use `add_subdirectory()` and link `Combinera::Combinera`; after installation, use `find_package(Combinera CONFIG REQUIRED)` and the same namespaced target. Tests are disabled by default when consumed as a dependency.
+## Quick start
 
 ```c
 #include <stdbool.h>
@@ -34,9 +29,30 @@ int main(void)
 }
 ```
 
+## Build and test
+
+```sh
+cmake -S . -B build \
+  -DCOMBINERA_BUILD_TESTS=ON \
+  -DCOMBINERA_BUILD_EXTENDED_TESTS=ON \
+  -DCOMBINERA_BUILD_EXTENDED_SOURCE_CHECKS=ON \
+  -DCOMBINERA_STRICT_WARNINGS=ON \
+  -DCMAKE_BUILD_TYPE=Debug
+cmake --build build --parallel
+ctest --test-dir build -C Debug --output-on-failure
+```
+
+Use a separate build directory with `-DCMAKE_BUILD_TYPE=Release` to validate optimized builds. The test targets keep checks enabled in Release.
+
+For CMake integration, use `add_subdirectory()` and link `Combinera::Combinera`. After installation, use `find_package(Combinera CONFIG REQUIRED)` and the same target. Tests are opt-in and are not built for dependency consumers by default.
+
+For direct integration, include the selected header from `include/` and compile its corresponding source file from `src/` as C99.
+
 ## Validation status
 
-The current source tree has direct-call inventory for all 25 APIs. After preserving the original module archive under `tests/oracle/legacy_modules/`, GCC and Clang Debug/Release each pass 73/73 CTest entries; MSVC Debug/Release pass 69/69 (four optional int128 oracle tests are unavailable). The optional archive-source target builds on all three toolchains. The prior 9/9 GitHub Actions pass predates this relocation. Full independent contract review remains in progress. Current ESP32-S3 API-level validation is **HW NOT VERIFIED**. Per-function cycles and isolated flash, static RAM, and stack measurements are **NOT MEASURED**. See [Testing](docs/TESTING.md), [Audit](docs/AUDIT.md), and [Performance](docs/PERFORMANCE.md) for the evidence and remaining work.
+GCC 16.1, Clang 22.1.8 (Windows GNU target), and MSVC 19.42 have each built and run the test suite in Debug and Release. The latest recorded runs passed 75/75 tests per configuration on GCC and Clang, and 71/71 on MSVC; MSVC omits four optional tests that require the `__int128` compiler extension. Strict-warning source checks are available for the test suite. These results are host validation, not exhaustive proof over all input values.
+
+ESP32-S3 API-level validation is **HW NOT VERIFIED**. Per-operation cycle counts and isolated flash, static RAM, and stack measurements are **NOT MEASURED**. Details and limits are in [Testing](docs/TESTING.md), [Audit](docs/AUDIT.md), and [Performance](docs/PERFORMANCE.md).
 
 ## Documentation
 
@@ -45,6 +61,7 @@ The current source tree has direct-call inventory for all 25 APIs. After preserv
 - [Architecture](docs/ARCHITECTURE.md)
 - [Testing](docs/TESTING.md)
 - [Performance](docs/PERFORMANCE.md)
+- [Audit](docs/AUDIT.md)
 
 ## License
 
