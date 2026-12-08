@@ -1,7 +1,0 @@
-#ifndef COMBINERA_LEGACY_ROUNDMATH_PC_PARTITION_COUNT_SMALL_U32_H
-#define COMBINERA_LEGACY_ROUNDMATH_PC_PARTITION_COUNT_SMALL_U32_H
-
-#include <combinera/partition_count_small_u32.h>
-#define pc_partition_count_small_u32 combinera_partition_count_small_u32
-
-#endif /* COMBINERA_LEGACY_ROUNDMATH_PC_PARTITION_COUNT_SMALL_U32_H */

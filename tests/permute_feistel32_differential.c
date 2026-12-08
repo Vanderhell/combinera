@@ -1,7 +1,7 @@
 #include <stddef.h>
 #include <stdint.h>
 
-#include "combinera/permute_feistel32.h"
+#include <combinera/permute_feistel32.h>
 
 static const uint16_t reference_constants[4] = {
     UINT16_C(0x3d2b), UINT16_C(0xa791), UINT16_C(0x5b4d), UINT16_C(0xc1e7)
