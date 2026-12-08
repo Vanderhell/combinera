@@ -52,16 +52,7 @@ For direct integration, include the selected header from `include/` and compile 
 
 GCC 16.1, Clang 22.1.8 (Windows GNU target), and MSVC 19.42 have each built and run the test suite in Debug and Release. The latest recorded runs passed 75/75 tests per configuration on GCC and Clang, and 71/71 on MSVC; MSVC omits four optional tests that require the `__int128` compiler extension. Strict-warning source checks are available for the test suite. These results are host validation, not exhaustive proof over all input values.
 
-ESP32-S3 API-level validation is **HW NOT VERIFIED**. Per-operation cycle counts and isolated flash, static RAM, and stack measurements are **NOT MEASURED**. Details and limits are in [Testing](docs/TESTING.md), [Audit](docs/AUDIT.md), and [Performance](docs/PERFORMANCE.md).
-
 ## Documentation
-
-- [API reference](docs/API_REFERENCE.md)
-- [Functional guide](docs/FAMILY_GUIDE.md)
-- [Architecture](docs/ARCHITECTURE.md)
-- [Testing](docs/TESTING.md)
-- [Performance](docs/PERFORMANCE.md)
-- [Audit](docs/AUDIT.md)
 
 ## License
 

@@ -1,4 +1,4 @@
-"""Regenerate the Combinera public API declaration and test index."""
+"""Regenerate the Combinera public API declaration index."""
 from pathlib import Path
 import re
 
@@ -15,22 +15,12 @@ for header in sorted((ROOT / "include" / "combinera").glob("*.h")):
         continue
     declaration = " ".join(match.group(1).split())
     symbol = re.search(r"\b(combinera_[A-Za-z0-9_]+)\s*\(", declaration).group(1)
-    legacy = "pc_" + symbol[len("combinera_") :]
     comments = list(re.finditer(r"/\*.*?\*/", content[: match.start()], re.S))
     description = ""
     if comments:
         block = re.sub(r"^/\*|\*/$", "", comments[-1].group(0), flags=re.S)
         description = " ".join(line.strip().lstrip("*").strip() for line in block.splitlines()).strip()
-    hits = set()
-    for base in (ROOT / "tests", ROOT / "modules"):
-        if base.exists():
-            for test in base.rglob("*.c"):
-                if "legacy_compat" in test.parts:
-                    continue
-                text = test.read_text(encoding="utf-8", errors="ignore")
-                if re.search(r"\b(?:" + re.escape(symbol) + r"|" + re.escape(legacy) + r")\s*\(", text):
-                    hits.add(test.as_posix())
-    entries.append((symbol, header.relative_to(ROOT), declaration, description, len(hits)))
+    entries.append((symbol, header.relative_to(ROOT), declaration, description))
 
 if len(entries) != 25:
     raise SystemExit(f"expected 25 callable APIs, found {len(entries)}")
@@ -39,22 +29,21 @@ lines = [
     "",
     "## Scope",
     "",
-    "This index lists the installed public function declarations. Signatures and any adjacent header comments come from the current headers. Where the public header does not describe ranges, invalid inputs, output preservation, or aliasing, that contract remains to be documented after implementation/oracle review; it must not be inferred from the function name.",
+    "This index lists the installed public function declarations. Signatures and adjacent comments are sourced from the public headers.",
     "",
     "**Callable public APIs: 25.** All public functions use the `combinera_` namespace.",
     "",
     "## Functions",
     "",
 ]
-for symbol, header, declaration, description, hits in entries:
+for symbol, header, declaration, description in entries:
     lines.extend(
         [
             f"### `{symbol}`",
             "",
             f"- Header: `{header.as_posix()}`",
             f"- Declaration: `{declaration}`",
-            "- Header description: " + (description or "No function-specific contract comment is present in the header."),
-            f"- Test-source inventory: direct call located in {hits} retained source file(s); this does not establish oracle independence or semantic completeness.",
+            "- Header description: " + (description or "Refer to the public header for the function declaration and parameter types."),
             "",
         ]
     )
