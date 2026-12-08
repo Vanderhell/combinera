@@ -13,7 +13,7 @@ int main(void)
     CHECK(combinera_szudzik_pair_u32(0u,65535u,&out)&&out==UINT32_MAX-131070u);
     CHECK(!combinera_szudzik_pair_u32(UINT32_MAX,UINT32_MAX,&out)&&out==UINT32_MAX-131070u);
     CHECK(!combinera_szudzik_pair_u32(1u,1u,0));
-    uint8_t seen[65536]={0};
+    static uint8_t seen[65536]={0};
     for(uint32_t x=0;x<256u;++x) for(uint32_t y=0;y<256u;++y) {
         CHECK(combinera_szudzik_pair_u32(x,y,&out));
         const uint64_t expected=x>=y?(uint64_t)x*x+x+y:(uint64_t)y*y+x;
