@@ -34,8 +34,6 @@ int main(void)
 ```sh
 cmake -S . -B build \
   -DCOMBINERA_BUILD_TESTS=ON \
-  -DCOMBINERA_BUILD_EXTENDED_TESTS=ON \
-  -DCOMBINERA_BUILD_EXTENDED_SOURCE_CHECKS=ON \
   -DCOMBINERA_STRICT_WARNINGS=ON \
   -DCMAKE_BUILD_TYPE=Debug
 cmake --build build --parallel
